@@ -36,8 +36,7 @@ file(GLOB OSSIM_ARCHIVE_ROOT CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}"
         "${CMAKE_SOURCE_DIR}/*.md")
 
 file(GLOB_RECURSE OSSIM_ARCHIVE_SCENARIOS CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}"
-        "${CMAKE_SOURCE_DIR}/scenarios/*"
-        "${CMAKE_SOURCE_DIR}/cenarios/*")
+        "${CMAKE_SOURCE_DIR}/scenarios/*")
 
 add_custom_target(archive
         COMMAND ${CMAKE_COMMAND} -E make_directory "${OSSIM_ARCHIVE_DIR}"

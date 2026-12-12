@@ -167,7 +167,7 @@ compilados (ver acima). No fim, o script mostra a linha `stats` no terminal.
 
 | Ficheiro | Argumentos | Descrição |
 |---|---|---|
-| `cenarios/basico.csv` | valores por omissão | Perfil base fornecido. |
+| `scenarios/basico.csv` | valores por omissão | Perfil base fornecido. |
 | `scenarios/memory.csv` | `--vpages 8 --pframes 3 --threshold 1` | Leituras/escritas para observar evicção e swap. |
 | `scenarios/core-a.csv`, `core-b.csv`, `core-c.csv` | `--cores 2 --sched RR` ou `MLFQ` | Bursts longos, prioridades `nice` distintas e bloqueios; executar em simultâneo. |
 
