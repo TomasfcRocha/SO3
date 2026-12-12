@@ -1,0 +1,3 @@
+# Long CPU bursts with high initial MLFQ priority and an I/O wait.
+1200,80,-8
+700,0,-8

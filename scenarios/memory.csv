@@ -1,0 +1,2 @@
+# Page reference sequence for observing replacement, dirty pages, and swap.
+100,0,0,[0,-1,2,-3,4,0,1,-2,3,4]
