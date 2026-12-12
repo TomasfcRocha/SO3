@@ -3,7 +3,7 @@
 ## Identificação
 
 - **Autor:** Tomás Filipe Corrente Rocha a22509631
-- **Repositório GitHub:** preencher com o URL do repositório do trabalho.
+- **Repositório GitHub:** https://github.com/TomasfcRocha/SO3.git
 
 ## Arquitetura e lançamento das threads
 
