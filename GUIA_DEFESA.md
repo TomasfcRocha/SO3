@@ -24,11 +24,19 @@ Para consultar as opções disponíveis:
 O exemplo abaixo usa dois cores, `RR` e `LRU`, com poucas frames para tornar
 visíveis as faltas e substituições de páginas.
 
-Abre **duas janelas de terminal independentes** (em muitos ambientes Linux,
-`Ctrl+Alt+T` abre uma; repete o atalho para abrir a segunda). Não uses o botão
-`Go` para executar o guião inteiro: isso corre os comandos na mesma consola e
-não separa o simulador das aplicações. Em cada janela, muda para a pasta do
-projeto:
+Abre **duas janelas de terminal independentes**. Em ambientes GNOME, podes
+abrir ambas a partir de um terminal já aberto executando este comando duas
+vezes (ou executar as duas linhas):
+
+```sh
+gnome-terminal --working-directory=/home/tomas/Downloads/SO2026-T2-codigo-base
+gnome-terminal --working-directory=/home/tomas/Downloads/SO2026-T2-codigo-base
+```
+
+Em muitos ambientes Linux, `Ctrl+Alt+T` também abre uma janela; repete o atalho
+para abrir a segunda. Não uses o botão `Go` para executar o guião inteiro: isso
+corre os comandos na mesma consola e não separa o simulador das aplicações. Se
+abriste os terminais sem definir a pasta de trabalho, executa em cada janela:
 
 ```sh
 cd /home/tomas/Downloads/SO2026-T2-codigo-base

@@ -13,9 +13,9 @@ target_link_libraries(ossim PRIVATE Threads::Threads)
 add_executable(application application.c burst_queue.c)
 
 # ---------------------------------------------------------------------------
-# Alvo "archive": cria build/entrega.zip com todos os ficheiros necessarios
-# para compilar e correr o projeto (fontes, cabecalhos, CMakeLists, scripts
-# e ficheiros de cenario). E este zip que os alunos devem entregar.
+# Alvo "archive": cria build/entrega.zip com o relatorio na raiz e o codigo,
+# documentacao e cenarios dentro da pasta codigo/. E este zip que os alunos
+# devem entregar.
 #
 #   cmake -S . -B build
 #   cmake --build build --target archive     # -> build/entrega.zip
@@ -35,15 +35,25 @@ file(GLOB OSSIM_ARCHIVE_ROOT CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}"
         "${CMAKE_SOURCE_DIR}/*.sh"
         "${CMAKE_SOURCE_DIR}/*.md")
 
-file(GLOB_RECURSE OSSIM_ARCHIVE_SCENARIOS CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}"
-        "${CMAKE_SOURCE_DIR}/scenarios/*")
+set(OSSIM_ARCHIVE_CODE_FILES "${CMAKE_SOURCE_DIR}/CMakeLists.txt")
+foreach(archive_file IN LISTS OSSIM_ARCHIVE_ROOT)
+    if(NOT archive_file STREQUAL "relatorio.md")
+        list(APPEND OSSIM_ARCHIVE_CODE_FILES "${CMAKE_SOURCE_DIR}/${archive_file}")
+    endif()
+endforeach()
+
+set(OSSIM_ARCHIVE_STAGE_DIR "${CMAKE_BINARY_DIR}/.ossim-archive-staging")
 
 add_custom_target(archive
         COMMAND ${CMAKE_COMMAND} -E make_directory "${OSSIM_ARCHIVE_DIR}"
-        COMMAND ${CMAKE_COMMAND} -E tar cf "${OSSIM_ARCHIVE_DIR}/${OSSIM_ARCHIVE_NAME}" --format=zip --
-        CMakeLists.txt
-        ${OSSIM_ARCHIVE_ROOT}
-        ${OSSIM_ARCHIVE_SCENARIOS}
-        WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E rm -rf "${OSSIM_ARCHIVE_STAGE_DIR}"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${OSSIM_ARCHIVE_STAGE_DIR}/codigo"
+        COMMAND ${CMAKE_COMMAND} -E copy ${OSSIM_ARCHIVE_CODE_FILES} "${OSSIM_ARCHIVE_STAGE_DIR}/codigo"
+        COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_SOURCE_DIR}/relatorio.md" "${OSSIM_ARCHIVE_STAGE_DIR}/relatorio.md"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/scenarios" "${OSSIM_ARCHIVE_STAGE_DIR}/codigo/scenarios"
+        COMMAND ${CMAKE_COMMAND} -E chdir "${OSSIM_ARCHIVE_STAGE_DIR}"
+        ${CMAKE_COMMAND} -E tar cf "${OSSIM_ARCHIVE_DIR}/${OSSIM_ARCHIVE_NAME}" --format=zip --
+        relatorio.md codigo
+        WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
         COMMENT "A criar ${OSSIM_ARCHIVE_DIR}/${OSSIM_ARCHIVE_NAME}"
         VERBATIM)
